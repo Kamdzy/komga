@@ -11,6 +11,7 @@ import org.apache.commons.io.IOUtils
 import org.apache.commons.lang3.RandomStringUtils
 import org.gotson.komga.domain.model.Book
 import org.gotson.komga.domain.model.BookWithMedia
+import org.gotson.komga.domain.model.KEPUB_DEFAULT
 import org.gotson.komga.domain.model.KomgaSyncToken
 import org.gotson.komga.domain.model.MediaExtensionEpub
 import org.gotson.komga.domain.model.MediaType.EPUB
@@ -242,7 +243,7 @@ class KoboController(
 
     val body = objectMapper.readTree(rawBody)
 
-    /**
+    /*
      * Komga does not use the /v1/auth/device API call for authentication/authorization.
      * Return dummy data to keep the device happy.
      */
@@ -523,7 +524,7 @@ class KoboController(
     if (!bookRepository.existsById(bookId) && koboProxy.isEnabled()) {
       koboProxy.proxyCurrentRequest()
     } else {
-      contentRestrictionChecker.checkContentRestriction(principal.user, bookId)
+      contentRestrictionChecker.checkContentRestrictionBook(principal.user, bookId)
 
       ResponseEntity.ok(koboDtoRepository.findBookMetadataByIds(listOf(bookId)).map { it.withDownloadUrls(getDownloadUrlBuilder(authToken)) })
     }
@@ -543,7 +544,7 @@ class KoboController(
         else
           throw ResponseStatusException(HttpStatus.NOT_FOUND)
 
-    contentRestrictionChecker.checkContentRestriction(principal.user, book)
+    contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
 
     val response = readProgressRepository.findByBookIdAndUserIdOrNull(bookId, principal.user.id)?.toDto() ?: getEmptyReadProgressForBook(book)
     return ResponseEntity.ok(listOf(response))
@@ -568,7 +569,7 @@ class KoboController(
         else
           throw ResponseStatusException(HttpStatus.NOT_FOUND)
 
-    contentRestrictionChecker.checkContentRestriction(principal.user, book)
+    contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
 
     val koboUpdate = body.readingStates.firstOrNull() ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST)
     if (koboUpdate.currentBookmark.location == null || koboUpdate.currentBookmark.contentSourceProgressPercent == null) throw ResponseStatusException(HttpStatus.BAD_REQUEST)
@@ -658,7 +659,7 @@ class KoboController(
   ): ResponseEntity<StreamingResponseBody> {
     if (convertToKepub) {
       bookRepository.findByIdOrNull(bookId)?.let { book ->
-        contentRestrictionChecker.checkContentRestriction(principal.user, book)
+        contentRestrictionChecker.checkContentRestrictionBook(principal.user, book)
 
         // check cache
         val cacheKey = book.computeCacheKey()
@@ -778,7 +779,7 @@ class KoboController(
           add(
             DownloadUrlDto(
               format = format,
-              size = fileSize,
+              size = if (format === FormatDto.KEPUB) extraFileSizes[KEPUB_DEFAULT] ?: fileSize else fileSize,
               url = downloadUriBuilder.build(entitlementId, convert).toURL().toString(),
             ),
           )

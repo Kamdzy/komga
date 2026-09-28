@@ -4,7 +4,6 @@ import org.gotson.komga.domain.model.BookSearch
 import org.gotson.komga.domain.model.ContentRestrictions
 import org.gotson.komga.domain.model.ReadList
 import org.gotson.komga.domain.model.SearchContext
-import org.gotson.komga.infrastructure.datasource.SqliteUdfDataSource
 import org.gotson.komga.infrastructure.jooq.BookSearchHelper
 import org.gotson.komga.infrastructure.jooq.RequiredJoin
 import org.gotson.komga.infrastructure.jooq.SplitDslDaoBase
@@ -16,6 +15,7 @@ import org.gotson.komga.infrastructure.jooq.sortByValues
 import org.gotson.komga.infrastructure.jooq.toCondition
 import org.gotson.komga.infrastructure.jooq.toOrderBy
 import org.gotson.komga.infrastructure.jooq.toSortField
+import org.gotson.komga.infrastructure.jooq.unicode3
 import org.gotson.komga.infrastructure.search.LuceneEntity
 import org.gotson.komga.infrastructure.search.LuceneHelper
 import org.gotson.komga.infrastructure.web.toFilePath
@@ -73,8 +73,8 @@ class BookDtoDao(
 
   private val sorts =
     mapOf(
-      "name" to b.NAME.collate(SqliteUdfDataSource.COLLATION_UNICODE_3),
-      "series" to sd.TITLE_SORT.collate(SqliteUdfDataSource.COLLATION_UNICODE_3),
+      "name" to b.NAME.unicode3(),
+      "series" to sd.TITLE_SORT.unicode3(),
       "created" to b.CREATED_DATE,
       "createdDate" to b.CREATED_DATE,
       "lastModified" to b.LAST_MODIFIED_DATE,
@@ -87,7 +87,7 @@ class BookDtoDao(
       "media.comment" to m.COMMENT.noCase(),
       "media.mediaType" to m.MEDIA_TYPE.noCase(),
       "media.pagesCount" to m.PAGE_COUNT,
-      "metadata.title" to d.TITLE.collate(SqliteUdfDataSource.COLLATION_UNICODE_3),
+      "metadata.title" to d.TITLE.unicode3(),
       "metadata.numberSort" to d.NUMBER_SORT,
       "metadata.releaseDate" to d.RELEASE_DATE,
       "readProgress.lastModified" to r.LAST_MODIFIED_DATE,
@@ -231,18 +231,14 @@ class BookDtoDao(
   override fun findPreviousInReadListOrNull(
     readList: ReadList,
     bookId: String,
-    userId: String,
-    filterOnLibraryIds: Collection<String>?,
-    restrictions: ContentRestrictions,
-  ): BookDto? = findSiblingReadList(readList, bookId, userId, filterOnLibraryIds, restrictions, next = false)
+    context: SearchContext,
+  ): BookDto? = findSiblingReadList(readList, bookId, context, next = false)
 
   override fun findNextInReadListOrNull(
     readList: ReadList,
     bookId: String,
-    userId: String,
-    filterOnLibraryIds: Collection<String>?,
-    restrictions: ContentRestrictions,
-  ): BookDto? = findSiblingReadList(readList, bookId, userId, filterOnLibraryIds, restrictions, next = true)
+    context: SearchContext,
+  ): BookDto? = findSiblingReadList(readList, bookId, context, next = true)
 
   override fun findAllOnDeck(
     userId: String,
@@ -336,11 +332,11 @@ class BookDtoDao(
   private fun findSiblingReadList(
     readList: ReadList,
     bookId: String,
-    userId: String,
-    filterOnLibraryIds: Collection<String>?,
-    restrictions: ContentRestrictions,
+    context: SearchContext,
     next: Boolean,
   ): BookDto? {
+    requireNotNull(context.userId) { "Missing userId in search context" }
+
     if (readList.ordered) {
       val numberSort =
         dslRO
@@ -350,13 +346,13 @@ class BookDtoDao(
           .on(b.ID.eq(rlb.BOOK_ID))
           .where(b.ID.eq(bookId))
           .and(rlb.READLIST_ID.eq(readList.id))
-          .apply { filterOnLibraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
+          .apply { context.libraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
           .fetchOne(rlb.NUMBER)
 
       return dslRO
-        .selectBase(userId, setOf(RequiredJoin.ReadList(readList.id)))
-        .apply { if (restrictions.isRestricted) and(restrictions.toCondition()) }
-        .apply { filterOnLibraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
+        .selectBase(context.userId, setOf(RequiredJoin.ReadList(readList.id)))
+        .apply { if (context.restrictions.isRestricted) and(context.restrictions.toCondition()) }
+        .apply { context.libraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
         .orderBy(rlbAlias(readList.id).NUMBER.let { if (next) it.asc() else it.desc() })
         .seek(numberSort)
         .limit(1)
@@ -373,10 +369,10 @@ class BookDtoDao(
           .on(b.ID.eq(rlb.BOOK_ID))
           .leftJoin(d)
           .on(b.ID.eq(d.BOOK_ID))
-          .apply { if (restrictions.isRestricted) leftJoin(sd).on(sd.SERIES_ID.eq(b.SERIES_ID)) }
+          .apply { if (context.restrictions.isRestricted) leftJoin(sd).on(sd.SERIES_ID.eq(b.SERIES_ID)) }
           .where(rlb.READLIST_ID.eq(readList.id))
-          .apply { if (restrictions.isRestricted) and(restrictions.toCondition()) }
-          .apply { filterOnLibraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
+          .apply { if (context.restrictions.isRestricted) and(context.restrictions.toCondition()) }
+          .apply { context.libraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
           .orderBy(d.RELEASE_DATE)
           .fetch(b.ID)
 
@@ -385,9 +381,9 @@ class BookDtoDao(
       val siblingId = bookIds.getOrNull(bookIndex + if (next) 1 else -1) ?: return null
 
       return dslRO
-        .selectBase(userId)
+        .selectBase(context.userId)
         .where(b.ID.eq(siblingId))
-        .apply { filterOnLibraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
+        .apply { context.libraryIds?.let { and(b.LIBRARY_ID.`in`(it)) } }
         .limit(1)
         .fetchAndMap(dslRO)
         .firstOrNull()
