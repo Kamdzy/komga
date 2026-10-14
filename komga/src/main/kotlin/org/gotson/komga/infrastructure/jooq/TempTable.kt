@@ -24,7 +24,8 @@ import java.io.Closeable
 class TempTable(
   private val dslContext: DSLContext,
 ) : Closeable {
-  private val values = mutableListOf<String>()
+  // a set, so values are unique like upstream's PRIMARY KEY temp table
+  private val values = linkedSetOf<String>()
 
   // batchSize is unused, there is nothing to batch: kept so existing call sites are unchanged
   fun insertTempStrings(

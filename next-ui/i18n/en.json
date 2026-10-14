@@ -1,4 +1,8 @@
 {
+  "+6DtMH": {
+    "defaultMessage": "User interface",
+    "description": "Server settings: section header for UI settings"
+  },
   "+6YDzS": {
     "defaultMessage": "No data found",
     "description": "Known Duplicate Page Table: shown when table has no data"
@@ -87,6 +91,10 @@
     "defaultMessage": "IETF BCP 47 language tag",
     "description": "Form edit series: General - language, hint"
   },
+  "0ESsC0": {
+    "defaultMessage": "Continue with {provider}",
+    "description": "Login screen: oauth2 provider login button"
+  },
   "0ILHru": {
     "defaultMessage": "OK",
     "description": "Import reading list table filter: OK"
@@ -143,6 +151,10 @@
     "defaultMessage": "Rebuild search index",
     "description": "Task name: RebuildIndex"
   },
+  "13nnQg": {
+    "defaultMessage": "Use the new NextUI as default for this server",
+    "description": "Server settings: checkbox to use NextUI as the default UI"
+  },
   "14/Uh8": {
     "defaultMessage": "Import mode",
     "description": "Import books table: bottom bar: import mode selection dropdown label"
@@ -150,6 +162,10 @@
   "18OKhZ": {
     "defaultMessage": "Find books to convert",
     "description": "Task name: FindBooksToConvert"
+  },
+  "1A8Mc1": {
+    "defaultMessage": "Notable entities",
+    "description": "Form edit book: Notable Entities"
   },
   "1E0Duw": {
     "defaultMessage": "File size",
@@ -166,6 +182,10 @@
   "1bxWGd": {
     "defaultMessage": "Edit series metadata",
     "description": "Edit series metadata dialog title"
+  },
+  "1hsKmu": {
+    "defaultMessage": "Character",
+    "description": "Notable entity kind: character"
   },
   "1qIfds": {
     "defaultMessage": "Pinned",
@@ -243,6 +263,10 @@
     "defaultMessage": "library menu",
     "description": "Library menu button: aria label"
   },
+  "3lLmfX": {
+    "defaultMessage": "Collection",
+    "description": "Browsing context: collection"
+  },
   "3qQjnw": {
     "defaultMessage": "Language",
     "description": "Filter panel: Language"
@@ -250,6 +274,14 @@
   "3rNj7/": {
     "defaultMessage": "Click to confirm",
     "description": "Confirmation dialog: default checkbox label"
+  },
+  "3zkvDp": {
+    "defaultMessage": "Close",
+    "description": "Book picker dialog: Close button"
+  },
+  "40HXjy": {
+    "defaultMessage": "Cancel",
+    "description": "Metadata edition: add role dialog - cancel button"
   },
   "464rk3": {
     "defaultMessage": "Select series",
@@ -323,9 +355,21 @@
     "defaultMessage": "Epub",
     "description": "Form add/edit library: Scanner - file types: epub"
   },
+  "5Xt1ke": {
+    "defaultMessage": "Team",
+    "description": "Notable entity kind: team"
+  },
+  "5Zw5Zt": {
+    "defaultMessage": "Go to next series within collection",
+    "description": "Navigation within collection: next button tootlip"
+  },
   "5b2A0u": {
     "defaultMessage": "You will be redirected to the home page",
     "description": "Page not found view: error message subtitle"
+  },
+  "5nswuX": {
+    "defaultMessage": "Open classic UI",
+    "description": "Drawer menu for webui link"
   },
   "5rziSG": {
     "defaultMessage": "Unavailable",
@@ -358,6 +402,10 @@
   "6WDISV": {
     "defaultMessage": "Page not found",
     "description": "Page not found view: error message title"
+  },
+  "6eAECF": {
+    "defaultMessage": "Library",
+    "description": "Library bottom sheet, subtitle"
   },
   "6nCIPn": {
     "defaultMessage": "Type",
@@ -399,6 +447,10 @@
     "defaultMessage": "All",
     "description": "Library tab navigation: library selection: all"
   },
+  "811PxA": {
+    "defaultMessage": "or",
+    "description": "Login screen: divider between login fields and oauth2 provider list"
+  },
   "81BMAQ": {
     "defaultMessage": "Import book metadata",
     "description": "Form add/edit library: Metadata - epub book metadata"
@@ -419,6 +471,10 @@
     "defaultMessage": "Tags",
     "description": "Combobox tags: label"
   },
+  "8LT9D4": {
+    "defaultMessage": "Cancel",
+    "description": "Metadata edition: add kind dialog - cancel button"
+  },
   "8NDqor": {
     "defaultMessage": "Letterer",
     "description": "Author role: letterer"
@@ -430,6 +486,10 @@
   "8P7Yn+": {
     "defaultMessage": "Age rating",
     "description": "Filter panel: Age rating"
+  },
+  "8Yd/3a": {
+    "defaultMessage": "Role name",
+    "description": "Metadata edition: add role dialog - input field label"
   },
   "8hC76W": {
     "defaultMessage": "Tasks",
@@ -479,6 +539,10 @@
     "defaultMessage": "User uploaded",
     "description": "Poster card: type - user uploaded"
   },
+  "9mujmD": {
+    "defaultMessage": "No release date",
+    "description": "Card subtitle: no release date"
+  },
   "9oA9gw": {
     "defaultMessage": "Unpinned",
     "description": "Library tab navigation: library selection: unpinned"
@@ -494,6 +558,10 @@
   "ALGXT9": {
     "defaultMessage": "Duplicate",
     "description": "Import reading list table filter: duplicate"
+  },
+  "AMQANB": {
+    "defaultMessage": "Add Custom Kind",
+    "description": "Metadata edition: add kind dialog title"
   },
   "AeA9Ka": {
     "defaultMessage": "No restriction",
@@ -526,6 +594,10 @@
   "BQmPch": {
     "defaultMessage": "Delete book",
     "description": "Task name: DeleteBook"
+  },
+  "BXkP7H": {
+    "defaultMessage": "Close",
+    "description": "Series picker dialog: Close button"
   },
   "Bewgy6": {
     "defaultMessage": "Series cover",
@@ -671,6 +743,10 @@
     "defaultMessage": "Delete files",
     "description": "Series delete dialog: confirm button"
   },
+  "DgXStw": {
+    "defaultMessage": "Go to previous series within collection",
+    "description": "Navigation within collection: previous button tootlip"
+  },
   "Dn4qvV": {
     "defaultMessage": "Restore defaults",
     "description": "Reorder sections: restore defaults button"
@@ -702,6 +778,10 @@
   "EIYfj+": {
     "defaultMessage": "Number",
     "description": "Book picker dialog: series books table header: number"
+  },
+  "ELl0N9": {
+    "defaultMessage": "Books with missing posters can now be filtered directly in the main library view.",
+    "description": "Missing posters: text"
   },
   "ELttw/": {
     "defaultMessage": "Empty trash",
@@ -799,6 +879,10 @@
     "defaultMessage": "Use local artwork",
     "description": "Form add/edit library: Metadata - local artwork"
   },
+  "Gwmnm6": {
+    "defaultMessage": "Series",
+    "description": "Series bottom sheet, subtitle"
+  },
   "GyRV+/": {
     "defaultMessage": "You should enable this if the library is hosted on Google Drive",
     "description": "Form add/edit library: Scanner - Force directory modified time - information tooltip"
@@ -851,6 +935,10 @@
     "defaultMessage": "Close",
     "description": "Generate API key dialog: close button"
   },
+  "HaF+a6": {
+    "defaultMessage": "Libraries",
+    "description": "Libraries bottom sheet, subtitle"
+  },
   "HaWCi3": {
     "defaultMessage": "Settings",
     "description": "Drawer menu for Server > Settings"
@@ -870,6 +958,10 @@
   "Hyz5su": {
     "defaultMessage": "Import book",
     "description": "Task name: ImportBook"
+  },
+  "I75Xgh": {
+    "defaultMessage": "Go to next book within series",
+    "description": "Book navigation within series: next button tootlip"
   },
   "I9L5Ag": {
     "defaultMessage": "SORT",
@@ -927,6 +1019,10 @@
     "defaultMessage": "Status",
     "description": "Import reading list table header: status message"
   },
+  "J8l62K": {
+    "defaultMessage": "Add",
+    "description": "Metadata edition: add kind dialog - add button"
+  },
   "J8rAqm": {
     "defaultMessage": "Release year",
     "description": "Sort label: booksMetadata.releaseDate"
@@ -966,6 +1062,10 @@
   "KBLD9U": {
     "defaultMessage": "Age rating",
     "description": "Filter by age rating: select placeholder"
+  },
+  "KTifVk": {
+    "defaultMessage": "All notable entities",
+    "description": "Notable entity filter: any kind"
   },
   "Kie8HQ": {
     "defaultMessage": "Book",
@@ -1055,6 +1155,10 @@
     "defaultMessage": "Kobo sync forced: {apiKeyComment}",
     "description": "Snackbar notification shown upon successful API key force sync"
   },
+  "Nahedl": {
+    "defaultMessage": "Add",
+    "description": "Metadata edition: add role dialog - add button"
+  },
   "NasBHg": {
     "defaultMessage": "Date read",
     "description": "Sort label: readDate"
@@ -1135,6 +1239,10 @@
     "defaultMessage": "Book metadata updated: {book}",
     "description": "Snackbar notification shown upon successful book metadata update"
   },
+  "P9B8fE": {
+    "defaultMessage": "Go to previous book within series",
+    "description": "Book navigation within series: previous button tootlip"
+  },
   "PTr5Wc": {
     "defaultMessage": "Check that your Komga server is running",
     "description": "Server unreachable error view: error message subtitle"
@@ -1147,6 +1255,10 @@
     "defaultMessage": "Required for detecting duplicate pages",
     "description": "Form add/edit library: Options - hash pages - information tooltip"
   },
+  "Po0Z4Z": {
+    "defaultMessage": "Read list",
+    "description": "Read list bottom sheet, subtitle"
+  },
   "Pp3+1S": {
     "defaultMessage": "Status",
     "description": "Filter panel: Series status"
@@ -1154,6 +1266,10 @@
   "PvKF7E": {
     "defaultMessage": "Library deleted: {library}",
     "description": "Snackbar notification shown upon successful library deletion"
+  },
+  "Q7tJAG": {
+    "defaultMessage": "Read list",
+    "description": "Container chip, subtitle for read list"
   },
   "QALnuE": {
     "defaultMessage": "File type",
@@ -1174,6 +1290,10 @@
   "Qxij/I": {
     "defaultMessage": "Deleted page",
     "description": "History Table, expansion panel for deleted page: alt description for deleted page"
+  },
+  "Qz1UTX": {
+    "defaultMessage": "Close",
+    "description": "File name picker dialog: Close button"
   },
   "REmxIM": {
     "defaultMessage": "Modified",
@@ -1199,17 +1319,33 @@
     "defaultMessage": "Expand sidebar",
     "description": "Sidebar button: tooltip expand"
   },
+  "RcbD73": {
+    "defaultMessage": "Book {number}",
+    "description": "Book navigation siblings menu: book number in series"
+  },
   "Rm52xk": {
     "defaultMessage": "Welcome to Komga",
     "description": "No libraries view: title"
+  },
+  "Rw2Iwj": {
+    "defaultMessage": "Go to next book within read list",
+    "description": "Book navigation within read list: next button tootlip"
   },
   "RwuMl5": {
     "defaultMessage": "Automatically repair incorrect file extensions",
     "description": "Form add/edit library: Options - repair extensions"
   },
+  "S1/qO0": {
+    "defaultMessage": "Collection",
+    "description": "Collection bottom sheet, subtitle"
+  },
   "S39lnB": {
     "defaultMessage": "Year rating",
     "description": "Filter by release year: select placeholder"
+  },
+  "S9SjlA": {
+    "defaultMessage": "Selected",
+    "description": "Poster filter: subheader for selected section"
   },
   "SIfmpC": {
     "defaultMessage": "Select series",
@@ -1355,6 +1491,10 @@
     "defaultMessage": "Duplicate page",
     "description": "Duplicate Page Hash Matches Table: alt description for thumbnail"
   },
+  "V8tkJa": {
+    "defaultMessage": "Automatic OAuth2 login",
+    "description": "Server settings: checkbox to set automatic OAuth2 login"
+  },
   "VHe28r": {
     "defaultMessage": "Date updated",
     "description": "Sort label: lastModifiedDate"
@@ -1499,6 +1639,10 @@
     "defaultMessage": "Please type <b>{validateText}</b> to confirm.",
     "description": "Confirmation dialog: default hint to retype validation text"
   },
+  "Xq4kkn": {
+    "defaultMessage": "Go to previous book within read list",
+    "description": "Book navigation within read list: previous button tootlip"
+  },
   "XuqK4C": {
     "defaultMessage": "Unknown Duplicates",
     "description": "Unknown Duplicate Page Table global header"
@@ -1506,6 +1650,10 @@
   "Xx+ITC": {
     "defaultMessage": "My activity",
     "description": "Drawer menu for My Account > Activity"
+  },
+  "Xxk+hl": {
+    "defaultMessage": "Appears in",
+    "description": "Container chip, showing in what collection/readlist a series or book appears"
   },
   "Xxu514": {
     "defaultMessage": "Delete series files",
@@ -1543,13 +1691,21 @@
     "defaultMessage": "Edit collection",
     "description": "Edit collection dialog title"
   },
+  "YaCWYs": {
+    "defaultMessage": "Media analysis has moved",
+    "description": "Media analysis: title"
+  },
   "YbkrN9": {
     "defaultMessage": "IP",
     "description": "Authentication Activity table header: IP address"
   },
-  "Yf4DJ2": {
-    "defaultMessage": "User Interface",
-    "description": "Drawer menu for Server > User Interface"
+  "YeFgyc": {
+    "defaultMessage": "Books in error can now be filtered directly in the main library view.",
+    "description": "Media analysis: text"
+  },
+  "YeUvoE": {
+    "defaultMessage": "Custom role...",
+    "description": "Metadata edition: add role menu - custom role"
   },
   "Ym48fa": {
     "defaultMessage": "No recent events",
@@ -1575,6 +1731,10 @@
     "defaultMessage": "Complete",
     "description": "Filter: complete"
   },
+  "ZGppaw": {
+    "defaultMessage": "Series",
+    "description": "Browsing context: series"
+  },
   "ZPuFVu": {
     "defaultMessage": "General",
     "description": "Form edit series: General"
@@ -1594,6 +1754,10 @@
   "Zh8AOV": {
     "defaultMessage": "Edit User",
     "description": "Edit user dialog title"
+  },
+  "ZiTv+F": {
+    "defaultMessage": "Missing posters has moved",
+    "description": "Missing posters: title"
   },
   "ZnjyI3": {
     "defaultMessage": "Show less",
@@ -1839,6 +2003,10 @@
     "defaultMessage": "Book",
     "description": "Duplicate Page Hash Matches Table header: book file name"
   },
+  "bRAV2F": {
+    "defaultMessage": "Location",
+    "description": "Notable entity kind: location"
+  },
   "bRxSgh": {
     "defaultMessage": "Manually",
     "description": "Form edit read list: General - books ordering: manually"
@@ -1846,6 +2014,10 @@
   "bSoeY6": {
     "defaultMessage": "Destination name",
     "description": "Import books table header: destination name"
+  },
+  "bWiqyw": {
+    "defaultMessage": "Kind name",
+    "description": "Metadata edition: add kind dialog - input field label"
   },
   "bk1tX8": {
     "defaultMessage": "The library will be deleted from this server.<ul><li>Series and books will be deleted, along with their metadata and read progress.</li><li>Media files will not be deleted from disk.</li></ul><b>This action cannot be undone.</b>",
@@ -1934,6 +2106,10 @@
   "dLE2PW": {
     "defaultMessage": "No activity",
     "description": "Task Indicator menu: no activity"
+  },
+  "dN5GoW": {
+    "defaultMessage": "Book",
+    "description": "Book bottom sheet, subtitle"
   },
   "dP6SpT": {
     "defaultMessage": "By name",
@@ -2347,6 +2523,10 @@
     "defaultMessage": "Latest activity",
     "description": "API Key table header: key latest activity"
   },
+  "hkbgs/": {
+    "defaultMessage": "Add Custom Role",
+    "description": "Metadata edition: add role dialog title"
+  },
   "hrh5Rn": {
     "defaultMessage": "Upgrade",
     "description": "Import books table: book upgrade button"
@@ -2427,9 +2607,17 @@
     "defaultMessage": "Analyze",
     "description": "Library analyze dialog: confirm button"
   },
+  "jYOsNC": {
+    "defaultMessage": "Unselected",
+    "description": "Poster filter: subheader for unselected section"
+  },
   "jeXb2z": {
     "defaultMessage": "Media type",
     "description": "Book info: media type"
+  },
+  "jm9oYh": {
+    "defaultMessage": "Any type",
+    "description": "Poster type - any type"
   },
   "jnjpZy": {
     "defaultMessage": "Local file",
@@ -2523,6 +2711,10 @@
     "defaultMessage": "Mark as",
     "description": "Unknown Duplicate Page: selection action button"
   },
+  "lFWPpj": {
+    "defaultMessage": "Add kind",
+    "description": "Metadata edition: add kind button"
+  },
   "lPZ5hy": {
     "defaultMessage": "Close",
     "description": "Reorder library drawer: close button"
@@ -2534,6 +2726,10 @@
   "laWvMU": {
     "defaultMessage": "Ok",
     "description": "Form add/edit library: General - root directory selection dialog confirmation button label"
+  },
+  "ldAVd7": {
+    "defaultMessage": "Read list",
+    "description": "Browsing context: read list"
   },
   "lkoTf7": {
     "defaultMessage": "CBR",
@@ -2598,6 +2794,10 @@
   "nOcpr8": {
     "defaultMessage": "One shot",
     "description": "Import books table: book cell: one shot indicator"
+  },
+  "nWgSSS": {
+    "defaultMessage": "Collection",
+    "description": "Container chip, subtitle for collection"
   },
   "nXFVsQ": {
     "defaultMessage": "Compute hash for KOReader",
@@ -2667,6 +2867,10 @@
     "defaultMessage": "Thumbnail",
     "description": "Unknown Duplicate Page Table header: thumbnail"
   },
+  "pCBNlA": {
+    "defaultMessage": "Library",
+    "description": "Browsing context: library"
+  },
   "pENCUD": {
     "defaultMessage": "Cancel",
     "description": "Confirmation dialog: Cancel button"
@@ -2714,6 +2918,10 @@
   "qiZm6U": {
     "defaultMessage": "Unknown",
     "description": "Drawer menu for Media > Duplicate Pages > Unknown"
+  },
+  "qlImvg": {
+    "defaultMessage": "Restore to default",
+    "description": "Sort panel: restore icon tootlip"
   },
   "r/G7j0": {
     "defaultMessage": "Number",
@@ -2775,6 +2983,10 @@
     "defaultMessage": "{rating}+",
     "description": "Series view: age rating chip"
   },
+  "roy9ap": {
+    "defaultMessage": "Works only if a single OAuth2 provider is configured",
+    "description": "Server settings: checkbox to set automatic OAuth2 login - information tooltip"
+  },
   "rrF/Z2": {
     "defaultMessage": "Name",
     "description": "Import reading list: bottom bar: reading list name"
@@ -2802,6 +3014,10 @@
   "sGsWvI": {
     "defaultMessage": "Change password",
     "description": "User details screen: change password button"
+  },
+  "sMmke1": {
+    "defaultMessage": "Notable entities",
+    "description": "Filter panel sub-section: Notable entities"
   },
   "sNSGMQ": {
     "defaultMessage": "Drag and drop images here",
@@ -2842,6 +3058,10 @@
   "so1P5Y": {
     "defaultMessage": "Refresh book local artwork",
     "description": "Task name: RefreshBookLocalArtwork"
+  },
+  "sutqn3": {
+    "defaultMessage": "Custom kind...",
+    "description": "Metadata edition: add kind menu - custom kind"
   },
   "syF0Ap": {
     "defaultMessage": "Size",
@@ -2967,6 +3187,10 @@
     "defaultMessage": "Delete file",
     "description": "Book menu: manage > delete file"
   },
+  "viKuRl": {
+    "defaultMessage": "Poster",
+    "description": "Filter panel: Poster"
+  },
   "vkeTYG": {
     "defaultMessage": "Book import failed",
     "description": "Book imported notification: import failure: title"
@@ -2986,6 +3210,10 @@
   "w2K5yu": {
     "defaultMessage": "Read Lists",
     "description": "Library navigation: read lists"
+  },
+  "wESuod": {
+    "defaultMessage": "Unread",
+    "description": "Card subtitle: unread"
   },
   "wJaip6": {
     "defaultMessage": "Compute hash for files",
@@ -3086,6 +3314,10 @@
   "yrE0Rx": {
     "defaultMessage": "Details",
     "description": "Book picker dialog: series books table header: book details"
+  },
+  "yxnX5k": {
+    "defaultMessage": "Hide login fields if OAuth2 is enabled",
+    "description": "Server settings: checkbox to hide login fields if OAuth2 is enabled"
   },
   "yyAGH1": {
     "defaultMessage": "w: {width}, h: {height}",
