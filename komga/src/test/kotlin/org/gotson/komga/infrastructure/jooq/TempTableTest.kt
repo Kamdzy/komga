@@ -1,7 +1,7 @@
 package org.gotson.komga.infrastructure.jooq
 
 import org.assertj.core.api.Assertions.assertThat
-import org.gotson.komga.infrastructure.jooq.TempTable.Companion.withTempTable
+import org.gotson.komga.infrastructure.jooq.TempTable.Companion.useTempTable
 import org.jooq.DSLContext
 import org.jooq.SQLDialect
 import org.jooq.impl.DSL
@@ -44,8 +44,8 @@ class TempTableTest {
   }
 
   @Test
-  fun `given a connection per statement when using withTempTable then the sub-select resolves`() {
-    dsl.withTempTable(1000, listOf("BK1", "BK3")).use { tempTable ->
+  fun `given a connection per statement when using useTempTable then the sub-select resolves`() {
+    dsl.useTempTable(1000, listOf("BK1", "BK3")) { _, tempTable ->
       assertThat(
         dsl
           .select(id)
@@ -73,7 +73,7 @@ class TempTableTest {
 
   @Test
   fun `given an empty collection then in matches nothing and notIn matches everything`() {
-    dsl.withTempTable(1000, emptyList()).use { tempTable ->
+    dsl.useTempTable(1000, emptyList()) { _, tempTable ->
       assertThat(
         dsl
           .select(id)
@@ -95,7 +95,7 @@ class TempTableTest {
   fun `given a temp table reused for several queries then every query resolves`() {
     // mirrors BookDtoDao.fetchAndMap and SeriesDtoDao.fetchAndMap, which call selectTempStrings()
     // 3 and 7 times respectively on a single TempTable
-    dsl.withTempTable(1000, listOf("BK2", "BK4")).use { tempTable ->
+    dsl.useTempTable(1000, listOf("BK2", "BK4")) { _, tempTable ->
       repeat(7) {
         assertThat(
           dsl
@@ -123,7 +123,7 @@ class TempTableTest {
         " sp ",
         "%_w%",
       )
-    dsl.withTempTable(1000, tricky).use { tempTable ->
+    dsl.useTempTable(1000, tricky) { _, tempTable ->
       assertThat(tempTable.selectTempStrings().fetch(value)).containsExactlyInAnyOrderElementsOf(tricky)
     }
   }
