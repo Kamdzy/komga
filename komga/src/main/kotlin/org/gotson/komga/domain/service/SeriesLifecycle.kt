@@ -84,13 +84,10 @@ class SeriesLifecycle(
         ).map { book -> book to metadatas.first { it.bookId == book.id } }
     logger.debug { "Sorted books: $sorted" }
 
-    bookRepository.update(
-      sorted.mapIndexed { index, (book, _) -> book.copy(number = index + 1) },
-    )
-
     val oldToNew =
       sorted.mapIndexedNotNull { index, (book, metadata) ->
-        if (metadata.numberLock && metadata.numberSortLock)
+        // a book still at its position keeps its number: one imported from its file would only be overwritten here and read again
+        if (book.number == index + 1 || (metadata.numberLock && metadata.numberSortLock))
           null
         else
           Triple(
@@ -111,6 +108,11 @@ class SeriesLifecycle(
         taskEmitter.refreshBookMetadata(book, setOf(BookMetadataPatchCapability.NUMBER, BookMetadataPatchCapability.NUMBER_SORT))
       }
     }
+
+    // saved last: if the sort is interrupted before this, the next one still sees which books moved
+    bookRepository.update(
+      sorted.mapIndexed { index, (book, _) -> book.copy(number = index + 1) },
+    )
 
     // update book count for series
     seriesRepository.findByIdOrNull(series.id)?.let {

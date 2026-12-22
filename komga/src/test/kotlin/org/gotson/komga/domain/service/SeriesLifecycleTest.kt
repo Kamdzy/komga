@@ -3,13 +3,19 @@ package org.gotson.komga.domain.service
 import com.google.common.jimfs.Configuration
 import com.google.common.jimfs.Jimfs
 import com.ninjasquad.springmockk.SpykBean
+import io.mockk.clearMocks
 import io.mockk.every
+import io.mockk.just
+import io.mockk.runs
 import io.mockk.verify
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.catchThrowable
+import org.gotson.komga.application.tasks.TaskEmitter
+import org.gotson.komga.domain.model.Book
 import org.gotson.komga.domain.model.BookMetadata
 import org.gotson.komga.domain.model.Dimension
 import org.gotson.komga.domain.model.Media
+import org.gotson.komga.domain.model.Series
 import org.gotson.komga.domain.model.ThumbnailBook
 import org.gotson.komga.domain.model.ThumbnailSeries
 import org.gotson.komga.domain.model.makeBook
@@ -58,6 +64,9 @@ class SeriesLifecycleTest(
 
   @SpykBean
   private lateinit var bookMetadataRepository: BookMetadataRepository
+
+  @SpykBean
+  private lateinit var taskEmitter: TaskEmitter
 
   private val library = makeLibrary()
 
@@ -166,6 +175,71 @@ class SeriesLifecycleTest(
     val savedBooks = bookRepository.findAllBySeriesId(createdSeries.id).sortedBy { it.number }
     assertThat(savedBooks.map { it.name }).containsExactly("book 1", "book 2", "book 3", "book 4", "book 5")
     assertThat(savedBooks.map { it.number }).containsExactly(1, 2, 3, 4, 5)
+  }
+
+  @Nested
+  inner class SortWithImportedNumbers {
+    // sorts "book 1", "book 2", "book 4", then gives each the number its file would import (10.5, 20.5, 40.5)
+    private fun sortedSeriesWithImportedNumbers(): Series {
+      every { taskEmitter.refreshBookMetadata(any<Book>(), any()) } just runs
+      val series = seriesLifecycle.createSeries(makeSeries(name = "series", libraryId = library.id))
+      seriesLifecycle.addBooks(series, listOf("book 1", "book 2", "book 4").map { makeBook(it, libraryId = library.id) })
+      seriesLifecycle.sortBooks(series)
+      bookRepository.findAllBySeriesId(series.id).forEach {
+        val number = it.name.removePrefix("book ") + "0.5"
+        bookMetadataRepository.update(bookMetadataRepository.findById(it.id).copy(number = number, numberSort = number.toFloat()))
+      }
+      clearMocks(taskEmitter, answers = false)
+      return series
+    }
+
+    private fun sortAndGetRefreshed(series: Series): List<String> {
+      val refreshed = mutableListOf<Book>()
+      every { taskEmitter.refreshBookMetadata(capture(refreshed), any()) } just runs
+      seriesLifecycle.sortBooks(series)
+      return refreshed.map { it.name }
+    }
+
+    private fun numbers(series: Series) =
+      bookRepository
+        .findAllBySeriesId(series.id)
+        .sortedBy { it.number }
+        .map { it.name to bookMetadataRepository.findById(it.id).number }
+
+    @Test
+    fun `given imported numbers when sorting again then they are kept and nothing is refreshed`() {
+      val series = sortedSeriesWithImportedNumbers()
+
+      assertThat(sortAndGetRefreshed(series)).isEmpty()
+      assertThat(numbers(series)).containsExactly("book 1" to "10.5", "book 2" to "20.5", "book 4" to "40.5")
+    }
+
+    @Test
+    fun `given imported numbers when appending a book then only the new book is refreshed`() {
+      val series = sortedSeriesWithImportedNumbers()
+      seriesLifecycle.addBooks(series, listOf(makeBook("book 5", libraryId = library.id)))
+
+      assertThat(sortAndGetRefreshed(series)).containsExactly("book 5")
+      assertThat(numbers(series)).containsExactly("book 1" to "10.5", "book 2" to "20.5", "book 4" to "40.5", "book 5" to "4")
+    }
+
+    @Test
+    fun `given imported numbers when inserting a book then the new and the moved books are refreshed`() {
+      val series = sortedSeriesWithImportedNumbers()
+      seriesLifecycle.addBooks(series, listOf(makeBook("book 3", libraryId = library.id)))
+
+      assertThat(sortAndGetRefreshed(series)).containsExactly("book 3", "book 4")
+      assertThat(numbers(series)).containsExactly("book 1" to "10.5", "book 2" to "20.5", "book 3" to "3", "book 4" to "4")
+    }
+
+    @Test
+    fun `given imported numbers when deleting a book then only the moved books are refreshed`() {
+      val series = sortedSeriesWithImportedNumbers()
+      bookLifecycle.deleteOne(bookRepository.findAllBySeriesId(series.id).first { it.name == "book 2" })
+
+      assertThat(sortAndGetRefreshed(series)).containsExactly("book 4")
+      assertThat(numbers(series)).containsExactly("book 1" to "10.5", "book 4" to "2")
+    }
   }
 
   @Nested
